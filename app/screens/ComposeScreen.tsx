@@ -14,6 +14,9 @@ export default function ComposeScreen() {
   }
 
   async function submit() {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return Alert.alert('Error', 'Niet ingelogd');
+
     let image_url = null;
     if (imageUri) {
       const file = await fetch(imageUri).then(r => r.blob());
@@ -23,7 +26,7 @@ export default function ComposeScreen() {
       const { data } = supabase.storage.from('public').getPublicUrl(path);
       image_url = data.publicUrl;
     }
-    const { error } = await supabase.from('posts').insert({ content, image_url, visibility });
+    const { error } = await supabase.from('posts').insert({ author: user.id, content, image_url, visibility });
     if (error) return Alert.alert('Error', error.message);
     setContent('');
     setImageUri(null);

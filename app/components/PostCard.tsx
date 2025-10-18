@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
-import dayjs from 'dayjs';
+import dayjs from '../lib/dayjs';
 
 type Props = {
   post: any;
