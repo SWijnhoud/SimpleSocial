@@ -1,6 +1,8 @@
-import React from 'react';
+// app/App.tsx
+import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import * as Linking from 'expo-linking';
 import FeedScreen from './screens/FeedScreen';
 import ComposeScreen from './screens/ComposeScreen';
 import ProfileScreen from './screens/ProfileScreen';
@@ -9,19 +11,24 @@ import PostScreen from './screens/PostScreen';
 import AuthScreen from './screens/AuthScreen';
 import SettingsScreen from './screens/SettingsScreen';
 
-export type RootStackParamList = {
-  Auth: undefined;
-  Feed: undefined;
-  Compose: undefined;
-  Profile: { userId?: string } | undefined;
-  Friends: undefined;
-  Post: { postId: string };
-  Settings: undefined;
-};
-
-const Stack = createNativeStackNavigator<RootStackParamList>();
+const Stack = createNativeStackNavigator();
 
 export default function App() {
+  useEffect(() => {
+    // 1) Log de initiële URL (als de app via deep link is geopend)
+    (async () => {
+      const initial = await Linking.getInitialURL();
+      if (initial) console.log('Initial URL:', initial);
+    })();
+
+    // 2) Log elk nieuw binnenkomend deep link event
+    const sub = Linking.addEventListener('url', ({ url }) => {
+      console.log('Incoming URL:', url);
+    });
+
+    return () => sub.remove();
+  }, []);
+
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Auth">
