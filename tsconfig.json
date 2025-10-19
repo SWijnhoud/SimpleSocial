@@ -10,5 +10,6 @@
         "./*"
       ]
     }
-  }
+  },
+  "extends": "expo/tsconfig.base"
 }
