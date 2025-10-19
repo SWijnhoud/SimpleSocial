@@ -13,9 +13,10 @@ const ExpoSecureStoreAdapter = {
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
-    storage: ExpoSecureStoreAdapter as any,
+    // ...
+    detectSessionInUrl: true,   // <— belangrijk voor magic link in Expo Go
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false
+    // detectSessionInUrl zorgt dat de inkomende exp:// URL met sessie wordt verwerkt
   }
 });
